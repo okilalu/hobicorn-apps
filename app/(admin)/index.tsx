@@ -1,107 +1,139 @@
-import { Image } from "expo-image";
-import { Platform, StyleSheet } from "react-native";
+import { FlatList, Pressable, Text, View } from "react-native";
 
-import { HelloWave } from "@/components/hello-wave";
-import ParallaxScrollView from "@/components/parallax-scroll-view";
-import { ThemedText } from "@/components/themed-text";
+import CustomCard from "@/components/admin/home/CustomCard";
+import CustomCardHorizontal from "@/components/admin/home/CustomCardHorizontal";
+import { Notification } from "@/components/icons";
 import { ThemedView } from "@/components/themed-view";
-import { Link } from "expo-router";
+import { CardEvent } from "@/src/data/cardSum";
+import { useEvent } from "@/src/features/event/useEventHooks";
+import { router } from "expo-router";
+import { useEffect } from "react";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
-      headerImage={
-        <Image
-          source={require("@/assets/images/partial-react-logo.png")}
-          style={styles.reactLogo}
-        />
-      }
-    >
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit{" "}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText>{" "}
-          to see changes. Press{" "}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: "cmd + d",
-              android: "cmd + m",
-              web: "F12",
-            })}
-          </ThemedText>{" "}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction
-              title="Action"
-              icon="cube"
-              onPress={() => alert("Action pressed")}
-            />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert("Share pressed")}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert("Delete pressed")}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const { getAll, events } = useEvent();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">
-            npm run reset-project
-          </ThemedText>{" "}
-          to get a fresh <ThemedText type="defaultSemiBold">app</ThemedText>{" "}
-          directory. This will move the current{" "}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{" "}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  useEffect(() => {
+    getAll();
+  }, [getAll]);
+  const CardOnGoingEvent = [
+    {
+      id: 1,
+      image:
+        "https://media.istockphoto.com/id/2170616055/photo/asian-chinese-boy-studies-in-elementary-school-classroom-with-classmate.webp?a=1&b=1&s=612x612&w=0&k=20&c=CujvghPdZc1XxPWPmBdCBMvujmw5J9lRAK-FDUSSrqE=",
+      name: "Olimpiade Matematika",
+    },
+    {
+      id: 2,
+      image:
+        "https://media.istockphoto.com/id/2170616055/photo/asian-chinese-boy-studies-in-elementary-school-classroom-with-classmate.webp?a=1&b=1&s=612x612&w=0&k=20&c=CujvghPdZc1XxPWPmBdCBMvujmw5J9lRAK-FDUSSrqE=",
+      name: "Olimpiade Sains",
+    },
+    {
+      id: 3,
+      image:
+        "https://media.istockphoto.com/id/2170616055/photo/asian-chinese-boy-studies-in-elementary-school-classroom-with-classmate.webp?a=1&b=1&s=612x612&w=0&k=20&c=CujvghPdZc1XxPWPmBdCBMvujmw5J9lRAK-FDUSSrqE=",
+      name: "Olimpiade Fisika",
+    },
+  ];
+  return (
+    <ThemedView className="flex-1">
+      <View className="pt-16 px-4">
+        <View className="flex-row items-center justify-between">
+          <View>
+            <Text className="font-inter text-gray-400 text-xs">Welcome</Text>
+            <Text className="font-inter-semibold text-gray-600 text-sm">
+              Admin
+            </Text>
+          </View>
+          <Pressable className="p-2 bg-gray-50 rounded-xl">
+            <Notification size={20} color="#6b7280" />
+          </Pressable>
+        </View>
+
+        <FlatList
+          data={CardEvent}
+          keyExtractor={(item) => item.id.toString()}
+          contentContainerStyle={{
+            marginTop: 20,
+            gap: 10,
+          }}
+          columnWrapperStyle={{ gap: 10 }}
+          numColumns={2}
+          renderItem={({ item }) => {
+            return <CustomCard item={item} />;
+          }}
+        />
+
+        <View className="mt-6">
+          <View className="flex-row items-center justify-between mb-3">
+            <Text className="font-inter-semibold text-gray-700 text-sm">
+              Our Event
+            </Text>
+            <Pressable
+              onPress={() => router.push("/screens/admin/event/allEvent")}
+            >
+              <Text className="text-xs text-custom-light-green-2 font-inter">
+                See all
+              </Text>
+            </Pressable>
+          </View>
+
+          <FlatList
+            data={events.slice(0, 3)}
+            keyExtractor={(item) => item.id.toString()}
+            horizontal
+            contentContainerStyle={{ gap: 10, paddingHorizontal: 3 }}
+            renderItem={({ item }) => {
+              return <CustomCardHorizontal item={item} />;
+            }}
+          />
+        </View>
+
+        {/* Tambahkan apa yang perlu saya isi selanjutkan sebagai tampilan di screen home ini */}
+        <View className="mt-6">
+          <Text className="font-inter-semibold text-gray-700 text-sm mb-3">
+            Quick Action
+          </Text>
+
+          <View className="flex-row gap-3">
+            <Pressable
+              className="flex-1 bg-gray-50 rounded-xl py-4 items-center"
+              onPress={() => {}}
+            >
+              <Text className="text-xs font-inter text-gray-600">
+                Add Event
+              </Text>
+            </Pressable>
+
+            <Pressable
+              className="flex-1 bg-gray-50 rounded-xl py-4 items-center"
+              onPress={() => {}}
+            >
+              <Text className="text-xs font-inter text-gray-600">
+                Certificate
+              </Text>
+            </Pressable>
+          </View>
+
+          <View className="flex-row gap-3 mt-3">
+            <Pressable
+              className="flex-1 bg-gray-50 rounded-xl py-4 items-center"
+              onPress={() => {}}
+            >
+              <Text className="text-xs font-inter text-gray-600">
+                Participant
+              </Text>
+            </Pressable>
+
+            <Pressable
+              className="flex-1 bg-gray-50 rounded-xl py-4 items-center"
+              onPress={() => {}}
+            >
+              <Text className="text-xs font-inter text-gray-600">Report</Text>
+            </Pressable>
+          </View>
+        </View>
+      </View>
+    </ThemedView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: "absolute",
-  },
-});
